@@ -1,0 +1,46 @@
+{
+  "exported_at": "2026-12-14T10:48:39.728994",
+  "total": 4,
+  "accounts": [
+    {
+      "email": "demo1@example.com",
+      "cookies": {
+        "SecureId": "sim_demo1_abc123",
+        "NetflixId": "v&ft_demo1_xyz789",
+        "authCookie": "13|1702345678|demo1token"
+      },
+      "status": "active",
+      "times_used": 1
+    },
+    {
+      "email": "demo2@example.com",
+      "cookies": {
+        "SecureId": "sim_demo2_def456",
+        "NetflixId": "v&ft_demo2_uvw012",
+        "authCookie": "13|1702345679|demo2token"
+      },
+      "status": "active",
+      "times_used": 0
+    },
+    {
+      "email": "demo3@example.com",
+      "cookies": {
+        "SecureId": "sim_demo3_ghi789",
+        "NetflixId": "v&ft_demo3_jkl012",
+        "authCookie": "13|1702345680|demo3token"
+      },
+      "status": "active",
+      "times_used": 0
+    },
+    {
+      "email": "cli@test.com",
+      "cookies": {
+        "SecureId": "cli_afc6dec622d21424",
+        "NetflixId": "v&ft_7e6e0c3079a08c5cc6036789b57e951f",
+        "authCookie": "13|1797245274|17bfa2b165807ce6a56d39ae"
+      },
+      "status": "active",
+      "times_used": 0
+    }
+  ]
+}
