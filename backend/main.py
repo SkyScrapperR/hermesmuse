@@ -3,12 +3,18 @@ Netflix Cookie System - Backend API
 FastAPI server for harvesting, storing, and validating Netflix cookies.
 """
 import os
+import sys
 import json
 import hashlib
 import bcrypt
 from datetime import datetime
 from typing import Optional
 from pathlib import Path
+
+# Make parent dir (project root) importable: `attacks` package is a sibling of `backend`
+_PROJECT_ROOT = str(Path(__file__).resolve().parent.parent)
+if _PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, _PROJECT_ROOT)
 
 from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
