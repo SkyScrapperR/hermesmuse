@@ -129,8 +129,8 @@ class AttackOrchestrator:
         
     def generate_attack_report(self) -> str:
         """Generate comprehensive attack report."""
-        report = f"""
-# Netflix Attack Report — Full Spectrum
+        results = self.run_full_attack()
+        results_by_source = results['inventory_summary']['by_source']
 
 **Generated:** {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}
 

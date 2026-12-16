@@ -3,12 +3,19 @@ Netflix Attack Endpoints API
 FastAPI endpoints for running attacks via HTTP.
 """
 from fastapi import APIRouter, BackgroundTasks
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from typing import Optional
 import time
+from pathlib import Path
 
 from attacks.orchestrator import AttackOrchestrator
 from attacks.automation import AttackAutomation
+
+try:
+    from backend.attack_dashboard import generate_dashboard_html
+except ImportError:
+    from attack_dashboard import generate_dashboard_html
 
 router = APIRouter(prefix="/api/attack", tags=["attack"])
 
@@ -130,8 +137,7 @@ async def get_history(limit: int = 10):
     return attack_history[-limit:]
 
 
-@router.post("/schedule")
-async def schedule_attacks(background_tasks: BackgroundTasks):
-    """Start automated attack scheduler."""
-    background_tasks.add_task(automation.run_scheduler)
-    return {"status": "scheduler_started", "message": "Attack scheduler running in background"}
+@router.get("/dashboard", response_class=HTMLResponse)
+async def get_dashboard():
+    """Serve attack dashboard UI."""
+    return generate_dashboard_html()

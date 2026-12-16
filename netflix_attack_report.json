@@ -1,0 +1,329 @@
+{
+  "target": "netflix.com",
+  "timestamp": "2026-12-14T12:51:49.397517",
+  "total_attacks": 46,
+  "results": [
+    {
+      "vector": "credential_stuff",
+      "target": "user1@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.380156"
+    },
+    {
+      "vector": "credential_stuff",
+      "target": "user2@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.380965"
+    },
+    {
+      "vector": "credential_stuff",
+      "target": "admin@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.381486"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/api/shakti/v/892fb8a5b3e1efc12e63",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.381939"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/api/languagedropdowns",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.382316"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/bundles/api/v1/78a83952",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.382683"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/api/mobi/892fb8a5b3e1efc12e63",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.383069"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/pathEvaluator",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.383397"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/api/partners",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.383738"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/mobile",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.384084"
+    },
+    {
+      "vector": "api_enum",
+      "target": "/api/displaylimits",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.384402"
+    },
+    {
+      "vector": "cookie_forgery",
+      "target": "Browse page",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.385172"
+    },
+    {
+      "vector": "cookie_forgery",
+      "target": "Dashboards API",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.385818"
+    },
+    {
+      "vector": "cookie_forgery",
+      "target": "BE2 API",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.386371"
+    },
+    {
+      "vector": "session_fixation",
+      "target": "login_page",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.386826"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user001@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.387229"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user001@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.387586"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user001@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.387963"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user001@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.388298"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user001@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.388641"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user002@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.388987"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user002@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.389314"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user002@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.389652"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user002@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.389994"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user002@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.390322"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user003@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.390665"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user003@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.391018"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user003@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.391341"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user003@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.391680"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user003@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.392021"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user004@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.392350"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user004@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.392688"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user004@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.393026"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user004@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.393351"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user004@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.393688"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user005@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.394075"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user005@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.394411"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user005@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.394753"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user005@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.395097"
+    },
+    {
+      "vector": "password_spray",
+      "target": "user005@example.com",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.395422"
+    },
+    {
+      "vector": "oauth_exploit",
+      "target": "facebook",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.395802"
+    },
+    {
+      "vector": "oauth_exploit",
+      "target": "facebook",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.396143"
+    },
+    {
+      "vector": "oauth_exploit",
+      "target": "google",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.396462"
+    },
+    {
+      "vector": "oauth_exploit",
+      "target": "google",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.396808"
+    },
+    {
+      "vector": "oauth_exploit",
+      "target": "apple",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.397124"
+    },
+    {
+      "vector": "oauth_exploit",
+      "target": "apple",
+      "status": "error",
+      "details": "module 'socks' has no attribute 'PROXY_TYPE_SOCKS5'",
+      "timestamp": "2026-12-14T12:51:49.397437"
+    }
+  ]
+}

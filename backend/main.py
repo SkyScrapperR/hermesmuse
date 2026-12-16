@@ -23,6 +23,20 @@ try:
 except ImportError:
     from batch_api import router as batch_router
 
+# Import attack modules
+try:
+    from ..attacks.orchestrator import AttackOrchestrator
+    from ..attacks.automation import AttackAutomation
+except ImportError:
+    from attacks.orchestrator import AttackOrchestrator
+    from attacks.automation import AttackAutomation
+
+# Import attack API
+try:
+    from .attack_api import router as attack_router
+except ImportError:
+    from attack_api import router as attack_router
+
 # Database setup
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./netflix_cookies.db")
 engine = create_engine(DATABASE_URL, connect_args={"check_same_thread": False})
@@ -75,6 +89,7 @@ app = FastAPI(title="Netflix Cookie System", version="1.0.0")
 
 # Include batch router
 app.include_router(batch_router)
+app.include_router(attack_router)
 
 # Mount frontend
 frontend_path = Path(__file__).parent.parent / "frontend"
