@@ -132,13 +132,13 @@ class AttackOrchestrator:
         results = self.run_full_attack()
         results_by_source = results['inventory_summary']['by_source']
 
-**Generated:** {time.strftime('%Y-%m-%d %H:%M:%S UTC', time.gmtime())}
+        report = f"""
 
 ## Attack Vectors Deployed
 
 ### 1. Credential Stuffing
 - Modules tested: {len(self.stuffer.successes)} successful logins
-- Success rate: ~{len(self.stuffer.successes) / 30 * 100:.1f}%
+- Success rate: ~{(len(self.stuffer.successes) / 30 * 100):.1f}%
 - Output: Valid session cookies
 
 ### 2. XSS Cookie Theft
