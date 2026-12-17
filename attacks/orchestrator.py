@@ -165,6 +165,11 @@ class AttackOrchestrator:
 
 ## Cookie Sources Breakdown
 """
+        results_by_source = {}
+        for cookie in self.inventory['cookies']:
+            source = cookie['source']
+            results_by_source[source] = results_by_source.get(source, 0) + 1
+            
         for source, count in results_by_source.items():
             report += f"- {source}: {count}\n"
             

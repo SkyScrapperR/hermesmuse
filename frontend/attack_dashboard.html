@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Attack Dashboard</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #0a0a0a;
+    color: #fff;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #e50914;
+  }
+  .header h1 {
+    color: #e50914;
+    font-size: 2rem;
+    font-weight: 900;
+  }
+  .status-badge {
+    background: #16a34a;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: .9rem;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .card {
+    background: #1a1a1a;
+    border-radius: 8px;
+    padding: 24px;
+    border-left: 4px solid #e50914;
+  }
+  .card h3 {
+    color: #e50914;
+    margin-bottom: 16px;
+    font-size: 1.1rem;
+  }
+  .stat-number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .stat-label {
+    color: #888;
+    font-size: .9rem;
+  }
+  .attack-vector {
+    background: #222;
+    padding: 16px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    border-left: 3px solid #e50914;
+  }
+  .attack-vector h4 {
+    color: #fff;
+    margin-bottom: 8px;
+  }
+  .attack-vector p {
+    color: #aaa;
+    font-size: .9rem;
+    line-height: 1.4;
+  }
+  .btn {
+    background: #e50914;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-right: 10px;
+    margin-bottom: 10px;
+    transition: background .2s;
+  }
+  .btn:hover {
+    background: #f40612;
+  }
+  .btn.secondary {
+    background: #333;
+  }
+  .btn.secondary:hover {
+    background: #444;
+  }
+  .inventory-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  .inventory-table th {
+    background: #222;
+    padding: 12px;
+    text-align: left;
+    color: #e50914;
+    font-weight: 600;
+  }
+  .inventory-table td {
+    padding: 12px;
+    border-bottom: 1px solid #333;
+    color: #ccc;
+  }
+  .inventory-table tr:hover {
+    background: #1a1a1a;
+  }
+  .vuln-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: .8rem;
+    font-weight: 600;
+    margin-right: 6px;
+    margin-bottom: 6px;
+  }
+  .vuln-sqli { background: #dc2626; }
+  .vuln-xss { background: #f59e0b; }
+  .vuln-traversal { background: #8b5cf6; }
+  .vuln-ssti { background: #10b981; }
+  .vuln-info { background: #3b82f6; }
+  .loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #333;
+    border-top: 3px solid #e50914;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+  }
+  @keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  .toast {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: #16a34a;
+    color: white;
+    padding: 16px 24px;
+    border-radius: 6px;
+    font-weight: 600;
+    opacity: 0;
+    transition: opacity .3s;
+    z-index: 1000;
+  }
+  .toast.show {
+    opacity: 1;
+  }
+  .toast.error {
+    background: #dc2626;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎬 Netflix Attack Dashboard</h1>
+    <div class="status-badge" id="statusBadge">🟢 OPERATIONAL</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3>🍪 Cookies Harvested</h3>
+      <div class="stat-number" id="cookieCount">0</div>
+      <div class="stat-label">Valid session cookies</div>
+    </div>
+    <div class="card">
+      <h3>🔑 Tokens Captured</h3>
+      <div class="stat-number" id="tokenCount">0</div>
+      <div class="stat-label">OAuth access tokens</div>
+    </div>
+    <div class="card">
+      <h3>🐛 Vulnerabilities</h3>
+      <div class="stat-number" id="vulnCount">0</div>
+      <div class="stat-label">API security issues</div>
+    </div>
+    <div class="card">
+      <h3>⚡ Attack Vectors</h3>
+      <div class="stat-number">4</div>
+      <div class="stat-label">Active attack methods</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>🎯 Attack Controls</h3>
+    <button class="btn" onclick="runAttack()">
+      <span class="loading" id="attackLoader" style="display:none;"></span>
+      🚀 Run Full Attack
+    </button>
+    <button class="btn secondary" onclick="refreshInventory()">🔄 Refresh Inventory</button>
+    <button class="btn secondary" onclick="downloadReport()">📄 Download Report</button>
+    <button class="btn secondary" onclick="exportCookies()">💾 Export Cookies</button>
+  </div>
+
+  <div class="card">
+    <h3>⚔️ Attack Vectors</h3>
+    <div class="attack-vector">
+      <h4>1. Credential Stuffing</h4>
+      <p>Tests email:password combinations against Netflix login. Generates variants and stores successful logins with cookies.</p>
+    </div>
+    <div class="attack-vector">
+      <h4>2. XSS Cookie Theft</h4>
+      <p>Injects JavaScript payloads to steal SecureId, NetflixId, and authCookie from victim browsers.</p>
+    </div>
+    <div class="attack-vector">
+      <h4>3. OAuth Fake Application</h4>
+      <p>Fake OAuth app with Netflix branding captures access tokens during sign-in flow.</p>
+    </div>
+    <div class="attack-vector">
+      <h4>4. API Fuzzing</h4>
+      <p>Probes 11 Netflix API endpoints with SQLi, XSS, SSTI, and path traversal payloads.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📦 Cookie Inventory</h3>
+    <table class="inventory-table">
+      <thead>
+        <tr>
+          <th>Source</th>
+          <th>Email</th>
+          <th>Cookies</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="inventoryTable">
+        <tr>
+          <td colspan="4" style="text-align:center; color:#888;">Click "Run Full Attack" to harvest cookies</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h3>🐛 Vulnerability Findings</h3>
+    <div id="vulnFindings">
+      <p style="color:#888;">Run attack to discover vulnerabilities</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg, isError) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.className = 'toast show' + (isError ? ' error' : '');
+      setTimeout(() => t.className = 'toast', 3000);
+    }
+
+    async function runAttack() {
+      const loader = document.getElementById('attackLoader');
+      loader.style.display = 'inline-block';
+      
+      try {
+        const response = await fetch('/api/attack/run', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' }
+        });
+        const result = await response.json();
+        
+        if (result.status === 'success') {
+          showToast('✅ Attack completed! ' + result.cookies_harvested + ' cookies harvested', false);
+          updateStats(result.results);
+          refreshInventory();
+        } else {
+          showToast('❌ Attack failed: ' + result.message, true);
+        }
+      } catch (error) {
+        showToast('❌ Error: ' + error.message, true);
+      } finally {
+        loader.style.display = 'none';
+      }
+    }
+
+    async function refreshInventory() {
+      try {
+        const response = await fetch('/api/attack/inventory');
+        const result = await response.json();
+        
+        updateStats(result.summary);
+        updateInventoryTable(result.inventory.cookies || []);
+        updateVulnFindings(result.inventory.vulnerabilities || []);
+        
+        showToast('✅ Inventory refreshed', false);
+      } catch (error) {
+        showToast('❌ Error: ' + error.message, true);
+      }
+    }
+
+    function updateStats(summary) {
+      document.getElementById('cookieCount').textContent = summary.total_cookies || 0;
+      document.getElementById('tokenCount').textContent = summary.total_tokens || 0;
+      document.getElementById('vulnCount').textContent = summary.total_vulnerabilities || 0;
+    }
+
+    function updateInventoryTable(cookies) {
+      const tbody = document.getElementById('inventoryTable');
+      if (cookies.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#888;">No cookies harvested yet</td></tr>';
+        return;
+      }
+      
+      tbody.innerHTML = cookies.map(cookie => `
+        <tr>
+          <td>${cookie.source}</td>
+          <td>${cookie.email || 'unknown'}</td>
+          <td>${Object.keys(cookie.cookies || {}).join(', ')}</td>
+          <td><span style="color:#16a34a;">✅ Active</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function updateVulnFindings(vulns) {
+      const container = document.getElementById('vulnFindings');
+      if (vulns.length === 0) {
+        container.innerHTML = '<p style="color:#888;">No vulnerabilities discovered yet</p>';
+        return;
+      }
+      
+      const vulnClasses = {
+        'SQL Injection': 'vuln-sqli',
+        'XSS (Reflected)': 'vuln-xss',
+        'XSS (Stored)': 'vuln-xss',
+        'Path Traversal': 'vuln-traversal',
+        'SSTI': 'vuln-ssti',
+        'Information Disclosure': 'vuln-info',
+        'Broken Authentication': 'vuln-info'
+      };
+      
+      container.innerHTML = vulns.map(vuln => `
+        <span class="vuln-badge ${vulnClasses[vuln.type] || 'vuln-info'}">
+          ${vuln.type} — ${vuln.endpoint}
+        </span>
+      `).join('');
+    }
+
+    async function downloadReport() {
+      try {
+        const response = await fetch('/api/attack/report');
+        const result = await response.json();
+        
+        const blob = new Blob([result.report], { type: 'text/markdown' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'attack_report.md';
+        a.click();
+        
+        showToast('✅ Report downloaded', false);
+      } catch (error) {
+        showToast('❌ Error: ' + error.message, true);
+      }
+    }
+
+    async function exportCookies() {
+      try {
+        const response = await fetch('/api/attack/inventory');
+        const result = await response.json();
+        
+        const blob = new Blob([JSON.stringify(result.inventory, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'attack_inventory.json';
+        a.click();
+        
+        showToast('✅ Cookies exported', false);
+      } catch (error) {
+        showToast('❌ Error: ' + error.message, true);
+      }
+    }
+
+    // Auto-refresh on load
+    window.addEventListener('load', () => {
+      refreshInventory();
+    });
+  </script>
+</body>
+</html>
