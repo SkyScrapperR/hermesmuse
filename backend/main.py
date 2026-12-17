@@ -310,6 +310,13 @@ async def attack_dashboard():
 async def run_attack_pipeline():
     """Run full attack pipeline (credential stuffing + XSS + OAuth + API fuzzing)."""
     try:
+        import sys
+        from pathlib import Path
+        # Add project root to path for imports
+        project_root = Path(__file__).parent.parent
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
+        
         from attacks.orchestrator import AttackOrchestrator
         orchestrator = AttackOrchestrator()
         results = orchestrator.run_full_attack()
@@ -345,6 +352,12 @@ async def run_attack_pipeline():
 async def get_attack_status():
     """Get current attack status and inventory."""
     try:
+        import sys
+        from pathlib import Path
+        project_root = Path(__file__).parent.parent
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
+        
         from attacks.orchestrator import AttackOrchestrator
         orchestrator = AttackOrchestrator()
         
@@ -369,6 +382,12 @@ async def get_attack_status():
 async def get_attack_inventory():
     """Get full cookie/token inventory from attacks."""
     try:
+        import sys
+        from pathlib import Path
+        project_root = Path(__file__).parent.parent
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
+        
         from attacks.orchestrator import AttackOrchestrator
         orchestrator = AttackOrchestrator()
         
@@ -387,6 +406,12 @@ async def get_attack_inventory():
 async def get_attack_report():
     """Generate and return attack report."""
     try:
+        import sys
+        from pathlib import Path
+        project_root = Path(__file__).parent.parent
+        if str(project_root) not in sys.path:
+            sys.path.insert(0, str(project_root))
+        
         from attacks.orchestrator import AttackOrchestrator
         orchestrator = AttackOrchestrator()
         
