@@ -2,12 +2,18 @@
 Netflix Attack Endpoints API
 FastAPI endpoints for running attacks via HTTP.
 """
+import sys
+from pathlib import Path
 from fastapi import APIRouter, BackgroundTasks
 from fastapi.responses import HTMLResponse
 from pydantic import BaseModel
 from typing import Optional
 import time
-from pathlib import Path
+
+# Ensure project root is on path (Railway cwd = backend/)
+_project_root = Path(__file__).parent.parent
+if str(_project_root) not in sys.path:
+    sys.path.insert(0, str(_project_root))
 
 from attacks.orchestrator import AttackOrchestrator
 from attacks.automation import AttackAutomation
