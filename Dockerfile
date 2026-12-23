@@ -9,6 +9,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 # Copy application
 COPY backend/ ./backend/
+COPY attacks/ ./attacks/
 COPY frontend/ ./frontend/
 COPY database/ ./database/
 COPY cli.py .
